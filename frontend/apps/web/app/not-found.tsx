@@ -1,20 +1,34 @@
 import { Button } from "@workspace/ui/components/button";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+import { PageContent } from "@/features/app-shell/page-content";
+import { PageHeader } from "@/features/app-shell/page-header";
+
+export const metadata: Metadata = {
+  title: "Nie znaleziono strony",
+};
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-svh max-w-xl flex-col justify-center gap-4 p-6">
-      <h1 className="text-2xl font-semibold">Nie znaleziono strony</h1>
-      <p className="text-muted-foreground">
-        Strona, której szukasz, nie istnieje lub została przeniesiona.
-      </p>
-      <Button
-        className="self-start"
-        nativeButton={false}
-        render={<Link href="/" />}
-      >
-        Wróć na stronę główną
-      </Button>
-    </main>
+    <>
+      <PageHeader
+        title="Nie znaleziono strony"
+        meta="Adres jest nieprawidłowy albo strona została przeniesiona."
+      />
+      <PageContent>
+        <p className="max-w-180 text-base">
+          Strona, której szukasz, nie istnieje. Wybierz ekran z menu po lewej
+          stronie lub wróć na stronę główną.
+        </p>
+        <Button
+          className="self-start"
+          nativeButton={false}
+          render={<Link href="/" />}
+        >
+          Wróć na stronę główną
+        </Button>
+      </PageContent>
+    </>
   );
 }

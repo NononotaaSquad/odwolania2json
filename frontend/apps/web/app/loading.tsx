@@ -1,16 +1,20 @@
 import { Skeleton } from "@workspace/ui/components/skeleton";
 
+import { PageContent } from "@/features/app-shell/page-content";
+import { TableSkeleton } from "@/features/app-shell/page-states";
+
 export default function Loading() {
   return (
-    <main
-      className="mx-auto flex min-h-svh max-w-2xl flex-col justify-center gap-4 p-6"
-      role="status"
-      aria-busy="true"
-    >
+    <div role="status" aria-busy="true">
       <span className="sr-only">Ładowanie…</span>
-      <Skeleton className="h-9 w-2/3" />
-      <Skeleton className="h-5 w-full" />
-      <Skeleton className="h-32 w-full" />
-    </main>
+      <div className="flex flex-col gap-2 border-b border-border px-6 pt-6 pb-4">
+        <Skeleton className="h-3 w-32" />
+        <Skeleton className="h-8 w-72" />
+        <Skeleton className="h-3 w-96 max-w-full" />
+      </div>
+      <PageContent>
+        <TableSkeleton />
+      </PageContent>
+    </div>
   );
 }
